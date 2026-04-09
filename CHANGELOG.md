@@ -4,6 +4,13 @@
 
 - Breaking: Dropped support for TYPO3 11 LTS and PHP < 8.2
 
+## Version 4.0.2
+
+- Fixed TYPO3 v13 compatibility issue with FrontendSimulationV13 class
+
+## Version 4.0.1
+
+- Fix redirect_url handling for Login-Plugin
 
 ## Version 4.0.0
 
