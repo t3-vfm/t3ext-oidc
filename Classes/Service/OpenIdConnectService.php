@@ -73,9 +73,10 @@ class OpenIdConnectService implements LoggerAwareInterface
      */
     public function generateAuthenticationContext(ServerRequestInterface $request, array $authorizationUrlOptions = []): AuthenticationContext
     {
+        $isPublicClient = $this->config->enableCodeVerifier && $this->config->oidcClientSecret === '';
         $hasDiscovery = $this->config->oidcDiscoveryUrl !== '';
         if (!$this->config->oidcClientKey
-            || !$this->config->oidcClientSecret
+            || (!$isPublicClient && !$this->config->oidcClientSecret)
             || (!$hasDiscovery && !$this->config->endpointAuthorize)
             || (!$hasDiscovery && !$this->config->endpointToken)
         ) {
